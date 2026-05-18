@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "bio": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "FishListing": {
+      "title": "Fish Listing",
+      "description": "A fish for sale in the marketplace",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "INR"] },
+        "category": { "type": "string", "enum": ["Freshwater", "Saltwater", "Brackish", "Invertebrates", "Plants"] },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "status": { "type": "string", "enum": ["available", "pending", "sold"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "careLevel": { "type": "string", "enum": ["Easy", "Intermediate", "Advanced"] },
+        "scientificName": { "type": "string" }
+      },
+      "required": ["title", "price", "sellerId", "category"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Communication between buyer and seller",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "listingId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingId", "senderId", "receiverId", "text"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/listings/{listingId}": {
+      "schema": "FishListing",
+      "description": "Marketplace listings"
+    },
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Direct messages regarding listings"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Aquarius HomeTown",
+  "description": "A premium marketplace for ornamental fish enthusiasts. Buy, sell, and learn about rare fishes with our AI-powered aquarium assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
